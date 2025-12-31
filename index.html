@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>j'aime</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@400;900&display=swap');
+
+        :root {
+            --bg: #ffffff;
+            --text: #0A0A0A;
+            --accent: #abcdef;
+            --hover: #72a4d6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            font-family: 'Playfair Display', serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(114, 164, 214, 0.3), rgba(171, 205, 239, 0.4));
+            backdrop-filter: blur(0px);
+            transition: all 0.6s ease;
+            pointer-events: all;
+            cursor: pointer;
+            box-shadow:
+                    inset 0 0 20px rgba(255, 255, 255, 0.3),
+                    0 0 20px rgba(114, 164, 214, 0.2);
+            z-index: 1;
+        }
+
+        .bubble:hover {
+            backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(114, 164, 214, 0.5), rgba(171, 205, 239, 0.6));
+            box-shadow:
+                    inset 0 0 30px rgba(255, 255, 255, 0.5),
+                    0 0 40px rgba(114, 164, 214, 0.5);
+            transform: scale(1.1);
+        }
+
+
+        .container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+        }
+
+        .card {
+            max-width: 720px;
+            width: 100%;
+            text-align: center;
+            padding: 60px 50px 40px 50px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(114, 164, 214, 0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow:
+                    0 20px 60px rgba(114, 164, 214, 0.3),
+                    inset 0 0 40px rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+
+            max-height: 85vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) rgba(255, 255, 255, 0.3);
+        }
+
+        .card::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .card::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .card::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #72a4d6, #abcdef);
+            border-radius: 10px;
+        }
+
+        .card::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5d8fc4, #9abce0);
+        }
+
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 72px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #72a4d6, #abcdef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 10px 0 20px 0;
+            backdrop-filter: blur(5px);
+            z-index: 2;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+
+        button {
+            margin: 30px auto 10px auto;
+            padding: 16px 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            background: linear-gradient(135deg, #abcdef, #72a4d6);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all .6s ease;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(114, 164, 214, 0.4);
+            display: block;
+
+            position: sticky;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #72a4d6, #5a8fc4);
+            box-shadow: 0 15px 40px rgba(114, 164, 214, 0.6);
+            transform: translateY(-2px);
+        }
+
+        button.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                max-height: 80vh;
+                padding: 40px 25px 30px 25px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            p {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            button {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                max-height: 75vh;
+                padding: 30px 20px 25px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            button {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div id="bubbles"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>Bonne année</h1>
+
+        <p id="text">
+            Стоит сказать, что этот год был достаточно тяжелым. Тяжелым для нас обоих. Каждый из нас переживал эти моменты по-разному, кто-то легче, кто-то более эмоционально, чем, возможно, ожидалось.
+        </p>
+        <p>
+            Но несмотря на это, мы все еще держимся рядом друг с другом. Как бы трудно ни было, и сколько бы мы с тобой не ссорились, ты все еще остаешься для меня важным и ценным человеком в моей жизни. Все пережитые эмоции, будь то хорошие или плохие, только укрепляют нашу связь, чему я неимоверно рада.
+        </p>
+        <p>
+            Мне приятно проводить с тобой время, нравится разговаривать, пусть порой я веду себя не так, как ты ожидаешь. Ты важный человек в моей жизни, именно поэтому я хочу, чтобы и в этом году мы оставались рядом друг с другом, доверяли друг другу свои проблемы, делились эмоциями и чувствовали себя комфортно.
+        </p>
+        <p>
+            Мне хочется видеть тебя рядом, и я правда надеюсь, что ты чувствуешь то же, что и я.
+        </p>
+        <p>
+            В этом новом году я желаю тебе только самого лучшего, чтобы было меньше негативных эмоций, а стресс был минимальным. Чтобы все твои желания сбывались, а цели, к которым ты стремишься, достигались с наименьшими затратами.
+        </p>
+        <p>
+            Будь счастлива, а я буду рядом с тобой. Буду радоваться твоим достижениям, переживать с тобой твои моменты жизни. В конце концов буду рядом с тобой.
+        </p>
+        <p>
+            Люблю тебя, спасибо, что ты была со мной весь этот год, и надеюсь, что так будет и дальше.<br>
+            Vous êtes le meilleur
+        </p>
+        <button id="nextBtn" onclick="goNext()">…▶…</button>
+    </div>
+</div>
+
+<script>
+
+    for (let i = 0; i < 40; i++) {
+        const snow = document.createElement('div');
+        snow.className = 'snowflake';
+        snow.innerHTML = '❄';
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.animationDuration = 5 + Math.random() * 10 + 's';
+        snow.style.fontSize = 10 + Math.random() * 20 + 'px';
+        document.body.appendChild(snow);
+    }
+
+
+    const bubblesContainer = document.getElementById('bubbles');
+    for (let i = 0; i < 15; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+
+        const size = 50 + Math.random() * 150;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * 100 + 'vw';
+        bubble.style.top = Math.random() * 100 + 'vh';
+
+        bubblesContainer.appendChild(bubble);
+    }
+
+
+    setTimeout(() => {
+        document.getElementById('nextBtn').classList.add('show');
+    }, 6000);
+
+    function goNext() {
+        window.location.href = 'gift.html';
+    }
+
+
+    const card = document.querySelector('.card');
+    const nextBtn = document.getElementById('nextBtn');
+
+    card.addEventListener('scroll', function() {
+        const isAtBottom = this.scrollHeight - this.scrollTop <= this.clientHeight + 50;
+        if (isAtBottom) {
+            nextBtn.classList.add('show');
+        }
+    });
+</script>
+
+</body>
+</html>

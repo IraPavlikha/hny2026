@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>soudainement</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@400;900&display=swap');
+
+        :root {
+            --blue: #72a4d6;
+            --white: #f0f8ff;
+            --text: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+            color: var(--text);
+            position: relative;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .bg-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(114, 164, 214, 0.2), rgba(171, 205, 239, 0.3));
+            backdrop-filter: blur(0px);
+            transition: all 0.6s ease;
+            pointer-events: all;
+            cursor: pointer;
+            box-shadow:
+                    inset 0 0 20px rgba(255, 255, 255, 0.3),
+                    0 0 20px rgba(114, 164, 214, 0.2);
+            z-index: 1;
+        }
+
+        .bg-bubble:hover {
+            backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(114, 164, 214, 0.4), rgba(171, 205, 239, 0.5));
+            box-shadow:
+                    inset 0 0 30px rgba(255, 255, 255, 0.5),
+                    0 0 40px rgba(114, 164, 214, 0.5);
+            transform: scale(1.15);
+        }
+
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .content {
+            position: relative;
+            max-width: 760px;
+            padding: 70px 60px;
+            text-align: center;
+            border-radius: 30px;
+
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(114, 164, 214, 0.1));
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                    0 20px 60px rgba(114, 164, 214, 0.3),
+                    inset 0 0 40px rgba(255, 255, 255, 0.5);
+
+            border: 2px solid rgba(255, 255, 255, 0.6);
+
+            opacity: 0;
+            transform: scale(0.85) translateY(40px);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+        }
+
+        .content.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .top-image {
+            width: 100%;
+            max-width: 640px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 0 auto 40px auto;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                    0 20px 50px rgba(114, 164, 214, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+            transition: all 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+            z-index: 5;
+        }
+
+        .top-image.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 96px;
+            margin-bottom: 30px;
+
+            background: linear-gradient(135deg, #72a4d6, #abcdef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .img {
+            position: absolute;
+            width: 350px;
+            height: 530px;
+            object-fit: cover;
+            border-radius: 22px;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                    0 25px 80px rgba(114, 164, 214, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transition: all 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 5;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+
+        .img.right {
+            right: 7%;
+            top: 50%;
+            transform: translate(120px, -50%) rotate(12deg);
+        }
+
+        .img.left {
+            left: 7%;
+            top: 50%;
+            transform: translate(-120px, -50%) rotate(-12deg);
+        }
+
+        .img.show {
+            opacity: 1;
+        }
+
+        .img.right.show {
+            transform: translate(0, -50%) rotate(8deg);
+        }
+
+        .img.left.show {
+            transform: translate(0, -50%) rotate(-8deg);
+        }
+
+        .img:hover {
+            transform: translate(0, -50%) rotate(0deg) scale(1.06);
+            box-shadow:
+                    0 35px 100px rgba(114, 164, 214, 0.6),
+                    inset 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(
+                    circle at 30% 30%,
+                    rgba(240, 248, 255, 0.95),
+                    rgba(114, 164, 214, 0.5) 45%,
+                    rgba(114, 164, 214, 0.85)
+            );
+            box-shadow:
+                    inset 0 0 30px rgba(255, 255, 255, 0.6),
+                    0 15px 50px rgba(114, 164, 214, 0.35);
+            opacity: 0.75;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-120vh) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(114, 164, 214, 0.15));
+            border-radius: 25px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            padding: 40px;
+            position: relative;
+            box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.4),
+                    inset 0 0 40px rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.9) translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(114, 164, 214, 0.3);
+        }
+
+        .modal-content {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(114, 164, 214, 0.15);
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #72a4d6, #abcdef);
+            border-radius: 10px;
+        }
+
+        .modal-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #72a4d6, #abcdef);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(114, 164, 214, 0.4);
+        }
+
+        .close-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(114, 164, 214, 0.6);
+        }
+
+        .close-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 64px;
+            }
+
+            .content {
+                padding: 45px 30px;
+            }
+
+            .top-image {
+                height: 200px;
+                margin-bottom: 30px;
+            }
+
+            .img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .modal {
+                padding: 25px;
+                width: 95%;
+            }
+
+            .modal-image {
+                max-height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .img {
+                display: none;
+            }
+
+            .top-image {
+                height: 150px;
+                margin-bottom: 20px;
+            }
+
+            .modal {
+                padding: 20px;
+            }
+
+            .modal-content {
+                max-height: 250px;
+            }
+        }
+
+        .text-scroll {
+            max-height: 260px;
+            overflow-y: auto;
+            padding-right: 12px;
+            margin-top: 10px;
+        }
+
+        .text-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .text-scroll::-webkit-scrollbar-track {
+            background: rgba(114, 164, 214, 0.15);
+            border-radius: 10px;
+        }
+
+        .text-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #72a4d6, #abcdef);
+            border-radius: 10px;
+        }
+
+        .text-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #72a4d6 rgba(114, 164, 214, 0.15);
+        }
+
+        .dialogue {
+            text-align: center;
+            font-style: italic;
+            margin: 1.2em 0;
+        }
+
+        .text {
+            text-align: left;
+            margin: 1em 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div id="bg-bubbles"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <img src="" alt="Modal Image" class="modal-image" id="modalImage">
+        <div class="modal-content" id="modalContent">
+        </div>
+        <button class="close-btn" id="closeModal">Закрыть</button>
+    </div>
+</div>
+
+<div class="wrapper">
+    <img src="https://i.pinimg.com/736x/7b/59/e5/7b59e55db5374dc8e14718354654361c.jpg"
+         class="img left"
+         data-modal="left"
+         data-image="https://i.pinimg.com/736x/7b/59/e5/7b59e55db5374dc8e14718354654361c.jpg"
+         data-title="Левая карточка">
+
+    <img src="https://i.pinimg.com/736x/a7/af/e5/a7afe5c8d5ca90f96f0c009bbaaa98bd.jpg"
+         class="img right"
+         data-modal="right"
+         data-image="https://i.pinimg.com/736x/a7/af/e5/a7afe5c8d5ca90f96f0c009bbaaa98bd.jpg"
+         data-title="Правая карточка">
+
+    <div class="content" id="card">
+        <img src="https://i.pinimg.com/736x/c5/50/78/c5507858d9df7ed55befd141f1dfc9ac.jpg"
+             class="top-image"
+             id="topImage"
+             alt="Новогоднее украшение">
+
+        <h1>…⛟</h1>
+        <div class="text-scroll">
+            <p class="text">Сидеть с Наибом в голосовом чате было самым лучшим способом расслабиться. Илай почти всё время ждал его с работы, чтобы хотя бы несколько часов провести с ним. И пусть между ними не было отношений, связь между ними всё равно существовала, пусть и на приличном расстоянии.</p>
+
+            <p class="text">И несмотря на разницу во времени, они разговаривали каждый день, столько, сколько это только было возможно. Порой даже засыпали вместе, и это заставляло Илая чувствовать себя так, будто Наиб рядом с ним.</p>
+
+            <p class="dialogue">— Слушай… — в один из холодных зимних вечеров Наиб начал как-то… отстранённо. — Наверное, не получится, чтобы ты приехал на Новый год.</p>
+
+            <p class="text">Илай затих. Они договаривались встретиться, Кларк должен был приехать, снять квартиру, и они хотя бы эти пару дней провели бы вместе. А от такого ответа Наиба у парня случился ступор. Несколько секунд он молчал, а потом уже собирался спросить «почему», но Наиб среагировал быстрее.</p>
+
+            <p class="dialogue">— Дело не в работе. У меня появились планы, поэтому я не смогу, — добавил он как-то слишком сухо.</p>
+
+            <p class="text">От этого Илай начал злиться. Хотя, скорее, паниковать. Планы? Какие планы? Значит, он уже планирует проводить этот праздник с кем-то другим? От этих мыслей закружилась голова. Илай тяжело вздохнул, и тот замутился в звонке, дабы не сказать лишнего.</p>
+
+            <p class="text">Он откинулся на спинку кресла, уставившись в потолок. Значит..Кларк отказался от достаточно хорошего заказа ради этой поездки, нанял сиделку для котов и должен был ехать уже послезавтра. Какой же всё-таки Наиб мудак.</p>
+
+            <p class="text">Внутри засела обида, даже злость. Хотелось сказать ему много гадостей, но вместо этого Илай просто ушёл в другую комнату, оставив компьютер включённым.</p>
+
+            <p class="text">Сам Илай жил один. В городе у него, конечно, были друзья, но это были не те люди, с кем он хотел бы проводить Новый год. Для него было чем-то особенным встретить его с близким человеком. И этим близким человеком стал Наиб.</p>
+
+            <p class="text">Что уж там, Кларк был готов бросить всё и приехать к нему, а тут случается такое. Это заставило его усомниться во всех словах Наиба, сказанных ранее, хотя поступки говорили об обратном.</p>
+
+            <p class="text">Они не разговаривали эти три дня. Илай не знал, что сказать, а Субедар просто не писал. Что ещё комичнее, он даже не заходил в сеть. Илай постоянно проверял его статус, но тот будто исчез. Серьёзно? Это было ужасно неприятно.</p>
+
+            <p class="text">Видимо, этот Новый год Кларк снова будет праздновать в одиночестве. Радовало лишь то, что компанию ему составят коты. Благо, они его никогда не бросят.</p>
+
+            <p class="text">До Нового года оставалось два часа, а у Наиба он уже наступил три часа назад… и тот ни сном ни духом. Даже в сети не появлялся. Почему-то внутри забилась тревога, будто что-то случилось. Но что могло случиться, особенно с Наибом?</p>
+
+            <p class="text">Прикусив палец, Илай пересилил себя и написал первым, просто поздравление с праздником. Что в этом такого? Но шли минуты, и ничего не менялось. Ладно… наверное, он очень занят. Должна же быть причина, почему он так поступил. Возможно, он всё объяснит позже.</p>
+
+            <p class="text">Вдруг раздался звонок в дверь. Поначалу Илай не реагировал, соседи часто путали двери, да и вставать с дивана ему сейчас совсем не хотелось. Но звонок повторился, эхом разнёсшись по всей квартире. Нехотя поднимаясь с дивана, Кларк открыл дверь подъезда, даже не спрашивая, кто это. И не успел он вернуться обратно, как теперь уже стучали в его дверь.</p>
+
+            <p class="text">И что это такое? Курьер? Илай ничего не заказывал… Может, Наиб ему что-то отправил? Он часто так делал, адрес то знал. Открывая дверь с довольно усталым видом, Илай автоматически потянул руку, чтобы взять ручку и подписать чек. Но вместо ручки в его руку сунули небольшой, но очень красивый букет. От неожиданности он поднял взгляд. И его сердце ушло в пятки.</p>
+
+            <p class="dialogue">— Это ужасно! Как ты тут вообще живёшь? Такси не найти, цветочные все закрыты! — с ходу жалуется Наиб, будто ничего и не случилось.</p>
+
+            <p class="text">А Кларк лишь удивлённо моргал. Секунд тридцать. Пока Наиб не кинул небольшую сумку на пол и не уставился на растерянного Илая.</p>
+
+            <p class="dialogue">— А… точно. Привет, — сказал он и сразу же полез обниматься. — У меня совсем не было связи в поезде, кто ж знал, что дорога займёт столько времени. Поэтому прости, что не отвечал! Я как только приехал, сразу начал искать способ до тебя добраться…</p>
+
+            <p class="text">Не успел Наиб договорить, как из-под его рук раздался звонкий смех, больше похожий на истерический, чем на радостный.</p>
+
+            <p class="dialogue">— Всё нормально?.. — осторожно спросил он, немного отстраняясь.</p>
+
+            <p class="dialogue">— Ты такой странный, Наиб, — сказал Илай, положив букет на тумбочку и смущённо утыкаясь в чужое плечо. — Я же мог приехать. К чему всё это?</p>
+
+            <p class="dialogue">— Я решил, что будет более неожиданно, если я приеду, — усмехнулся Наиб. — Тем более так у меня точно была причина не работать, и мы смогли бы провести больше времени вместе.</p>
+
+            <p class="text">От этих слов стало тепло. Он… буквально сбежал с работы ради него? Сбежал от Эвелин, которая точно вывернула бы ему руки за такой поступок? Сбежал просто ради того, чтобы быть рядом? И делает это так невозмутимо, будто так происходит всегда. А они ведь видятся всего второй раз в жизни.</p>
+
+            <p class="dialogue">— Спасибо… Я думал, что сделал что-то не так, и ты избегаешь меня.</p>
+
+            <p class="dialogue">— Что ты! Никогда! — тут же возразил Наиб, мотая головой. — Я мчал к тебе, потому что хотел встретить с тобой Новый год. Чтобы человек, который мне не безразличен, был рядом.</p>
+
+            <p class="text">Ощущая, как стыд накрывает Илая, он прикрыл глаза и обнял Субедара в ответ. И непонятно, сколько они так простояли молча, но из телевизора раздался звук часов. А значит… Новый год уже наступил.</p>
+
+            <p class="text">И, по правде говоря, это было лучшее начало года за последние пару лет. Потому что тёплые объятия крепких рук Наиба, это самый лучший подарок, который только можно представить.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    const modalData = {
+        left: {
+            image: "https://i.pinimg.com/originals/c5/58/1e/c5581e4d0b6c802a0b342ab175eba759.gif",
+            title: "tu es belle",
+            content: `
+                <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">tu es belle</h3>
+                <p class="text">Новый год прошёл довольно-таки неплохо. Они немного выпили, поговорили о жизни, о работе, о всяких мелочах, которые обычно всплывают глубокой ночью. Постепенно разговоры становились тише, а веки, тяжелее. Сон незаметно подкрадывался, накрывая мягкой усталостью.</p>
+
+<p class="dialogue">— Может… ляжем спать? — немного пьяным голосом сказал Наиб, заметив, что Илай вот-вот окончательно «отключится».</p>
+
+<p class="dialogue">— Мм… — тот промычал, прищурившись, в глазах всё ощутимо плыло. — Ну… да, наверное, стоит, — вздохнул Кларк, пододвигаясь ближе к Субедару, будто и не осознавая этого движения.</p>
+
+<p class="text">Между ними повисла неловкая пауза. Наиб молча смотрел в глаза Илая, а тот, даже не скрываясь, опустил взгляд на его губы, задержавшись там дольше, чем следовало бы.</p>
+
+<p class="dialogue">— Тогда я лягу тут? — спросил Наиб, кивнув в сторону дивана, явно намекая, что ему, скорее всего, придётся спать там.</p>
+
+<p class="dialogue">— А ты хочешь лечь со мной? — пьяно произнёс Кларк, слишком близко наклоняясь и буквально дыша в чужие губы. Его пальцы лениво скользнули по подбородку Наиба.</p>
+
+<p class="text">Тот прикусил губу, чувствуя, как предательски дрожат руки. Смотреть на такого Илая было невыносимо, сейчас он вёл себя куда более раскрепощённо, чем обычно. Совсем не так, как в реальной жизни. Скорее так, как в сети, открыто, смело, без лишних фильтров.</p>
+
+<p class="dialogue">— Хочу, — честно сказал Наиб, не скрывая своих желаний и сглатывая вязкую слюну. — А ты разрешишь?</p>
+
+<p class="text">Ответа не последовало. Илай лишь подвинулся ещё ближе и уткнулся носом в чужое плечо.</p>
+
+<p class="text">И в тот же момент… засопел.</p>
+
+<p class="dialogue">— Ты… ты серьёзно? — растерянно пробормотал Наиб, ощущая, как в голосе скользит разочарование.</p>
+
+<p class="text">Не то чтобы он на что-то конкретно рассчитывал… но уж точно не на это. Не на то, что ему придётся убирать всё в одиночку. И уж точно не на отдельное место для сна.</p>
+
+<p class="text">Хотя… на что он вообще рассчитывал?</p>
+            `
+        },
+        right: {
+            image: "https://i.pinimg.com/originals/e5/86/f0/e586f0c6e40f0970c7e3534c1416522e.gif",
+            title: "à bientôt",
+            content: `
+                <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">à bientôt</h3>
+<p class="text">Эти пару дней и вправду пролетели совершенно незаметно. И осознавать, что уже через каких-то пять минут Наиб уедет обратно, было по-настоящему тяжело. Мысль о расставании неприятно сжимала грудь. Прощаться совсем не хотелось.</p>
+
+<p class="text">Илай стоял на перроне, рассеянно наблюдая за поездами, которые с гулом проносились мимо, и переступал с ноги на ногу, пытаясь хоть как-то справиться с нарастающей внутри тяжестью. Воздух был холодным, но он почти не чувствовал этого, всё внимание было приковано к одному человеку рядом.</p>
+
+<p class="text">Интересно… чувствует ли Наиб то же самое? Или это только его собственная слабость, к которой он так быстро привык?</p>
+
+<p class="dialogue">— А когда мы сможем увидеться в следующий раз? — тихо спросил Илай, почти сразу отводя взгляд. — Может, я смогу приехать… Что думаешь?</p>
+
+<p class="dialogue">— А что, уже успел соскучиться? — отшутился Наиб, пытаясь улыбнуться.</p>
+
+<p class="text">Илай смущённо прищурился, чувствуя, как тепло приливает к лицу. Он уже собирался что-то ответить, возразить или, наоборот, признаться, но в этот момент на станцию с шумом прибыл поезд.</p>
+
+<p class="text">Металлический гул словно оборвал все слова на полпути. И почему-то спорить совсем не хотелось.</p>
+
+<p class="dialogue">— Думаю, у меня опять не будет связи, — сказал Наиб уже привычно спокойным тоном. — Так что не переживай, хорошо?</p>
+
+<p class="text">Он сделал шаг вперёд и раскрыл руки для объятий. Илай даже не успел подумать, просто шагнул навстречу. Наиб обнял его крепко, чуть сильнее, чем ранее, наверное пытался запомнить это ощущение.</p>
+
+<p class="text">Потом быстро забежал в вагон.</p>
+
+<p class="text">Илай остался стоять на перроне, пока поезд медленно трогался с места. Он смотрел, как вагоны один за другим исчезают из поля зрения, и только тогда позволил себе выдохнуть.</p>
+
+<p class="text">Кларк достал телефон и на несколько секунд просто сжал его в руке, будто сомневался.</p>
+
+<p class="text">«Да, я уже скучаю».</p>
+
+<p class="text">Набрав сообщение, он убрал телефон в карман и уткнулся носом в шарф, глубже вдыхая запах, который всё ещё напоминал о Наибе.</p>
+
+<p class="text">Это было странно. Прошло всего несколько минут, а Илай уже отчаянно хотел, чтобы Наиб снова был рядом. Не в сообщениях, не в голосовом чате, а здесь, совсем близко.</p>
+            `
+        }
+    };
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalImage = document.getElementById('modalImage');
+    const modalContent = document.getElementById('modalContent');
+    const closeBtn = document.getElementById('closeModal');
+    const sideCards = document.querySelectorAll('.img');
+
+    sideCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const modalType = this.getAttribute('data-modal');
+            const data = modalData[modalType];
+
+            if (data) {
+                modalImage.src = data.image;
+                modalImage.alt = data.title;
+                modalContent.innerHTML = data.content;
+
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    window.onload = () => {
+        for (let i = 0; i < 40; i++) {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = 5 + Math.random() * 10 + 's';
+            snow.style.fontSize = 10 + Math.random() * 20 + 'px';
+            document.body.appendChild(snow);
+        }
+
+        const bgBubblesContainer = document.getElementById('bg-bubbles');
+        for (let i = 0; i < 12; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-bubble';
+
+            const size = 60 + Math.random() * 140;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.top = Math.random() * 100 + 'vh';
+
+            bgBubblesContainer.appendChild(bubble);
+        }
+
+        setTimeout(() => {
+            document.getElementById('card').classList.add('show');
+        }, 200);
+
+        setTimeout(() => {
+            document.getElementById('topImage').classList.add('show');
+        }, 500);
+
+        setTimeout(() => {
+            document.querySelector('.img.left').classList.add('show');
+            document.querySelector('.img.right').classList.add('show');
+        }, 900);
+
+        createBubbles();
+    };
+
+    function createBubbles() {
+        const wrapper = document.querySelector('.wrapper');
+        const count = 18;
+
+        for (let i = 0; i < count; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+
+            const size = Math.random() * 90 + 50;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.top = Math.random() * 100 + '%';
+
+            const duration = Math.random() * 12 + 10;
+            bubble.style.animationDuration = duration + 's';
+
+            wrapper.appendChild(bubble);
+        }
+    }
+</script>
+
+</body>
+</html>
